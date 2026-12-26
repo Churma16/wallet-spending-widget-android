@@ -144,10 +144,11 @@ class MainActivity : ComponentActivity() {
                 Button(
                     enabled = !busy,
                     onClick = {
-                        if (tokenInput.isNotBlank()) {
-                            tokenStore.saveToken(tokenInput)
+                        val cleanedToken = TokenStore.cleanToken(tokenInput)
+                        if (cleanedToken.isNotEmpty()) {
+                            tokenStore.saveToken(cleanedToken)
                             tokenInput = ""
-                            hasSavedToken = !tokenStore.readToken().isNullOrBlank()
+                            hasSavedToken = true
                         }
                         tokenStore.saveCurrency(currencyInput)
                         currencyInput = tokenStore.readCurrency()

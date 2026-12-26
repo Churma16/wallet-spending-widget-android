@@ -61,6 +61,8 @@ class SpendingWidget : GlanceAppWidget() {
         val cache = cacheStore.load()
         val lastError = tokenStore.readLastError()
         val timeFmt = DateFormat.getTimeFormat(context)
+        val isStale = cache != null && (lastError != null || (System.currentTimeMillis() - cache.fetchedAt > 3 * 3600_000L))
+        val barBitmap = cache?.let { StackedBarRenderer.render(it.groups, muted = isStale) }
 
         provideContent {
             val size = LocalSize.current
@@ -68,6 +70,8 @@ class SpendingWidget : GlanceAppWidget() {
                 hasToken = hasToken,
                 cache = cache,
                 lastError = lastError,
+                isStale = isStale,
+                barBitmap = barBitmap,
                 size = size,
                 formatTime = { ms -> timeFmt.format(Date(ms)) },
             )
@@ -79,6 +83,8 @@ class SpendingWidget : GlanceAppWidget() {
         hasToken: Boolean,
         cache: SpendingCache?,
         lastError: String?,
+        isStale: Boolean,
+        barBitmap: android.graphics.Bitmap?,
         size: DpSize,
         formatTime: (Long) -> String,
     ) {
@@ -140,7 +146,6 @@ class SpendingWidget : GlanceAppWidget() {
 
             val isSmall = size.width < 200.dp
             val isLarge = size.height >= 220.dp
-            val isStale = lastError != null || (System.currentTimeMillis() - cache.fetchedAt > 3 * 3600_000L)
             val totalCents = cache.totalCents
             val avgDays = ExpenseAggregator.avgDays(cache.period)
             val avgCents = totalCents / avgDays
@@ -151,7 +156,6 @@ class SpendingWidget : GlanceAppWidget() {
                 else -> 4
             }
             val visibleGroups = cache.groups.take(maxItems)
-            val barBitmap = StackedBarRenderer.render(cache.groups, muted = isStale)
 
             Column(modifier = GlanceModifier.fillMaxSize()) {
                 // Header
@@ -200,11 +204,13 @@ class SpendingWidget : GlanceAppWidget() {
                 Spacer(GlanceModifier.height(8.dp))
 
                 // Stacked bar
-                Image(
-                    provider = ImageProvider(barBitmap),
-                    contentDescription = "Spending by category",
-                    modifier = GlanceModifier.fillMaxWidth().height(if (isLarge) 12.dp else 9.dp),
-                )
+                if (barBitmap != null) {
+                    Image(
+                        provider = ImageProvider(barBitmap),
+                        contentDescription = "Spending by category",
+                        modifier = GlanceModifier.fillMaxWidth().height(if (isLarge) 12.dp else 9.dp),
+                    )
+                }
 
                 Spacer(GlanceModifier.height(10.dp))
 

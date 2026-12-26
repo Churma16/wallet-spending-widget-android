@@ -18,6 +18,7 @@ class FormattingAndTokenTest {
 
     @Test
     fun formatsCompactBoundaryAndNegativeAmounts() {
+        assertEquals("Rp1.0 jt", MoneyFormatter.formatCents(99_950_000L, "IDR", compact = true))
         assertEquals("Rp1.0 jt", MoneyFormatter.formatCents(99_995_000L, "IDR", compact = true))
         assertEquals("Rp450 rb", MoneyFormatter.formatCents(45_000_000L, "IDR", compact = true))
         assertEquals("−Rp2.5 jt", MoneyFormatter.formatCents(-250_000_000L, "IDR", compact = true))

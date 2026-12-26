@@ -142,9 +142,13 @@ class WalletApiClient(
         const val DEFAULT_API_URL = "https://rest.budgetbakers.com/wallet/v1/api/records"
         const val MAX_REQ = 15
 
-        fun defaultHttpClient(): OkHttpClient = OkHttpClient.Builder()
-            .connectTimeout(20, TimeUnit.SECONDS)
-            .readTimeout(20, TimeUnit.SECONDS)
-            .build()
+        private val sharedHttpClient: OkHttpClient by lazy {
+            OkHttpClient.Builder()
+                .connectTimeout(20, TimeUnit.SECONDS)
+                .readTimeout(20, TimeUnit.SECONDS)
+                .build()
+        }
+
+        fun defaultHttpClient(): OkHttpClient = sharedHttpClient
     }
 }
