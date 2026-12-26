@@ -216,6 +216,13 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Based on the original Scriptable widget by GrayNeel (u/Fun-Frosting-3057). Unofficial, not affiliated with BudgetBakers.",
+                color = Color(ExpenseAggregator.COLOR_GREY),
+                fontSize = 11.sp,
+            )
         }
     }
 }

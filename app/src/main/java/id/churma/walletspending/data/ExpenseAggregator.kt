@@ -6,7 +6,8 @@ import java.time.format.DateTimeFormatter
 import kotlin.math.roundToLong
 
 /**
- * 1:1 port of the Scriptable gist's aggregate(), palette, and date helpers.
+ * 1:1 port of GrayNeel's Scriptable gist (u/Fun-Frosting-3057) aggregate(), palette, and date helpers.
+ * Original: https://gist.github.com/GrayNeel/70c778dd006f1ed551ec7ada06f80ecd
  */
 object ExpenseAggregator {
     const val TRANSFER_CAT = "5c5c4e21-00c8-8000-8000-000000000000"
