@@ -33,6 +33,7 @@ object StackedBarRenderer {
 
         val gapPx = 4f
         val availableWidth = (widthPx - gapPx * (positive.size - 1).coerceAtLeast(0)).coerceAtLeast(1f)
+        val segPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         var x = 0f
 
         for ((index, g) in positive.withIndex()) {
@@ -42,10 +43,8 @@ object StackedBarRenderer {
                 (g.cents.toFloat() / total.toFloat()) * availableWidth
             }
             if (segWidth > 0.5f) {
-                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    color = ExpenseAggregator.groupColor(g.id, muted = muted)
-                }
-                canvas.drawRect(x, 0f, x + segWidth, heightPx.toFloat(), paint)
+                segPaint.color = ExpenseAggregator.groupColor(g.id, muted = muted)
+                canvas.drawRect(x, 0f, x + segWidth, heightPx.toFloat(), segPaint)
             }
             x += segWidth + gapPx
         }

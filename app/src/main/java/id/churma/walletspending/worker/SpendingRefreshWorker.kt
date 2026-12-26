@@ -49,11 +49,10 @@ class SpendingRefreshWorker(
         }
 
         SpendingWidget().updateAll(applicationContext)
-        if (fetchResult is FetchResult.Ok || fetchResult is FetchResult.AuthError) {
-            Result.success()
-        } else {
-            Result.retry()
-        }
+        val nonRetryable = fetchResult is FetchResult.Ok ||
+            fetchResult is FetchResult.AuthError ||
+            (fetchResult is FetchResult.NetworkError && fetchResult.status in listOf(400, 404, 200))
+        if (nonRetryable) Result.success() else Result.retry()
     }
 
     companion object {

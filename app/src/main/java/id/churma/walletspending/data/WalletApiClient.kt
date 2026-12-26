@@ -68,8 +68,11 @@ class WalletApiClient(
                     }
 
                     val nextOffsetEl = json.get("nextOffset")
-                    if (nextOffsetEl != null && nextOffsetEl.isJsonPrimitive && nextOffsetEl.asJsonPrimitive.isNumber) {
-                        offset = nextOffsetEl.asInt
+                    val nextOffset = nextOffsetEl
+                        ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+                        ?.asInt
+                    if (nextOffset != null && nextOffset > offset) {
+                        offset = nextOffset
                     } else {
                         val cache = ExpenseAggregator.aggregate(
                             records = collected,

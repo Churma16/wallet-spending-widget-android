@@ -54,7 +54,7 @@ class TokenStore(context: Context) {
         fun cleanToken(raw: String?): String = raw
             .orEmpty()
             .trim()
-            .replace(Regex("^Bearer\\s+", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("^Bearer(\\s+|$)", RegexOption.IGNORE_CASE), "")
             .replace(Regex("\\s+"), "")
     }
 }

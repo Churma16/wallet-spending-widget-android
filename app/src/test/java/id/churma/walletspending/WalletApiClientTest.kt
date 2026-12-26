@@ -83,4 +83,20 @@ class WalletApiClientTest {
         server.enqueue(MockResponse().setResponseCode(429))
         assertEquals(FetchResult.RateLimited, client.fetchCurrentMonth("tok"))
     }
+
+    @Test
+    fun stopsPaginationWhenNextOffsetDoesNotAdvance() {
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody(
+                """{"records":[{"id":"1","recordDate":"2026-12-05T00:00:00Z","category":{"id":"c","group":{"id":"food_and_drinks"}},"amount":{"value":-15,"currencyCode":"USD"}}],"nextOffset":0}"""
+            )
+        )
+
+        val client = WalletApiClient(baseUrl = server.url("/records").toString())
+        val result = client.fetchCurrentMonth("tok", today = LocalDate.of(2026, 12, 27))
+
+        assertTrue(result is FetchResult.Ok)
+        assertEquals(1500L, (result as FetchResult.Ok).data.totalCents)
+        assertEquals(1, server.requestCount)
+    }
 }

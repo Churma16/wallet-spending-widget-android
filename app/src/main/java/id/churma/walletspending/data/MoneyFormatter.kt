@@ -34,7 +34,7 @@ object MoneyFormatter {
         val sign = if (value < 0) "−" else ""
         val a = abs(value)
         val num = when {
-            a >= 1_000_000.0 -> {
+            a >= 999_950.0 -> {
                 val m = (a / 100_000.0).roundToLong() / 10.0
                 val s = if (m >= 10.0) m.roundToLong().toString() else String.format(Locale.US, "%.1f", m)
                 if (isIdr) "$s jt" else "${s}M"

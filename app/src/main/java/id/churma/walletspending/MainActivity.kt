@@ -147,7 +147,7 @@ class MainActivity : ComponentActivity() {
                         if (tokenInput.isNotBlank()) {
                             tokenStore.saveToken(tokenInput)
                             tokenInput = ""
-                            hasSavedToken = true
+                            hasSavedToken = !tokenStore.readToken().isNullOrBlank()
                         }
                         tokenStore.saveCurrency(currencyInput)
                         currencyInput = tokenStore.readCurrency()
